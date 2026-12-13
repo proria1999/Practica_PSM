@@ -16,9 +16,11 @@ public class Juego {
     }
 
     private void mostrar(Partida partida) {
+        Horca.dibujar(partida.getErrores());
         System.out.println(partida.palabraOculta());
+        System.out.println("Errores: " + partida.getErrores() + "/" + Partida.MAX_ERRORES
+                + "   Letras usadas: " + partida.getUsadas());
     }
-
     private char pedirLetra() {
         while (true) {
             System.out.print("Letra: ");
