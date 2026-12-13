@@ -1,0 +1,16 @@
+public class Partida {
+    private final String palabra;
+    private String usadas = "";
+
+    public Partida(String palabra) {
+        this.palabra = palabra;
+    }
+
+    public String palabraOculta() {
+        String resultado = "";
+        for (char c : palabra.toCharArray()) {
+            resultado += (usadas.indexOf(c) >= 0 ? c : '_') + " ";
+        }
+        return resultado;
+    }
+}
