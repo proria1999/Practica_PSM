@@ -13,4 +13,12 @@ public class Partida {
         }
         return resultado;
     }
+    
+    public void probar(char letra) {
+        usadas += letra;
+    }
+
+    public boolean ganada() {
+        return !palabraOculta().contains("_");
+    }
 }
