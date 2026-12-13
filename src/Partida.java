@@ -19,8 +19,22 @@ public class Partida {
     
     public void probar(char letra) {
         usadas += letra;
+        if (palabra.indexOf(letra) < 0) {
+            errores++;
+        }
     }
 
+    public boolean perdida() {
+        return errores >= MAX_ERRORES;
+    }
+
+    public int getErrores() {
+        return errores;
+    }
+
+    public String getUsadas() {
+        return usadas;
+    }
     public boolean ganada() {
         return !palabraOculta().contains("_");
     }
