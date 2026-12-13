@@ -35,6 +35,11 @@ public class Partida {
     public String getUsadas() {
         return usadas;
     }
+    
+    public String getPalabra() {
+        return palabra;
+    }
+    
     public boolean ganada() {
         return !palabraOculta().contains("_");
     }

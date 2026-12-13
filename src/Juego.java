@@ -7,12 +7,18 @@ public class Juego {
         this.teclado = teclado;
     }
 
-    public void jugar(Partida partida) {
-        while (!partida.ganada()) {
+    public boolean jugar(Partida partida) {
+        while (!partida.ganada() && !partida.perdida()) {
             mostrar(partida);
             partida.probar(pedirLetra());
         }
         mostrar(partida);
+        if (partida.ganada()) {
+            System.out.println("¡Victoria!");
+        } else {
+            System.out.println("Derrota. La palabra era " + partida.getPalabra());
+        }
+        return partida.ganada();
     }
 
     private void mostrar(Partida partida) {
