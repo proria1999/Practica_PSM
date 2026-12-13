@@ -1,6 +1,9 @@
 public class Partida {
     private final String palabra;
     private String usadas = "";
+    
+    public static final int MAX_ERRORES = 6;
+    private int errores = 0;
 
     public Partida(String palabra) {
         this.palabra = palabra;
