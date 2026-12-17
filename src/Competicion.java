@@ -15,14 +15,23 @@ public class Competicion {
         Jugador propone = uno;
         Jugador adivina = dos;
 
-        for (int i = 0; i < 5; i++) {
+        while (uno.getVictorias() < 3 && dos.getVictorias() < 3) {
             String palabra = pedirPalabra(propone, adivina);
-            juego.jugar(new Partida(palabra));
+            if (juego.jugar(new Partida(palabra))) {
+                adivina.sumarVictoria();
+            } else {
+                propone.sumarVictoria();
+            }
+            System.out.println("Marcador: " + uno.getNombre() + " " + uno.getVictorias()
+                    + " - " + dos.getVictorias() + " " + dos.getNombre());
 
             Jugador anterior = propone;
             propone = adivina;
             adivina = anterior;
         }
+
+        Jugador ganador = uno.getVictorias() == 3 ? uno : dos;
+        System.out.println("Gana la competición: " + ganador.getNombre());
     }
 
     private String pedirNombre(int numero) {
