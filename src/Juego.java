@@ -10,7 +10,9 @@ public class Juego {
     public boolean jugar(Partida partida) {
         while (!partida.ganada() && !partida.perdida()) {
             mostrar(partida);
-            partida.probar(pedirLetra());
+            if (!partida.probar(pedirLetra())) {
+                System.out.println("Esa letra ya la has dicho.");
+            }
         }
         mostrar(partida);
         if (partida.ganada()) {

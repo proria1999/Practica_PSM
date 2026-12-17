@@ -17,11 +17,15 @@ public class Partida {
         return resultado;
     }
     
-    public void probar(char letra) {
+    public boolean probar(char letra) {
+        if (usadas.indexOf(letra) >= 0) {
+            return false;
+        }
         usadas += letra;
         if (palabra.indexOf(letra) < 0) {
             errores++;
         }
+        return true;
     }
 
     public boolean perdida() {
